@@ -1,0 +1,79 @@
+{
+  "brand": "Rate Desk",
+  "networks": [
+    {
+      "name": "rate_desk",
+      "front_man": "rate_desk",
+      "hocon": "./rate_desk.network.json",
+      "description": "Ask which published rate card covers a bill, read the cards this desk publishes (tariff slabs, plan MRPs, consumer rules), and learn how to publish your own rate desk.",
+      "tags": [
+        "agentified-website",
+        "rate-cards",
+        "consumer-rights"
+      ],
+      "sample_queries": [
+        "Which rate card covers a Tamil Nadu domestic electricity bill?",
+        "What rate cards do you publish, and where are the files?",
+        "What does the mobile prepaid card say about the Jio 349 plan?",
+        "Is a restaurant allowed to add service charge by default?",
+        "How does anyone publish their own rate desk?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local reads only. This desk calls no other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rate_desk",
+    "front_man": "rate_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d8f63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rate_desk",
+        "front_man": "rate_desk",
+        "aliases": [
+          "rate_desk"
+        ],
+        "url": "rate_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "get_rate_card",
+      "match_rate"
+    ]
+  }
+}

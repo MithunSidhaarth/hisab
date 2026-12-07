@@ -1,0 +1,69 @@
+{
+  "rate_card": "1.0",
+  "id": "mobile-prepaid",
+  "title": "Prepaid recharge MRPs, Jio and Airtel best-seller plans",
+  "category": "mobile",
+  "region": "India",
+  "currency": "INR",
+  "effective_from": "2026-12-07",
+  "kind": "plan_mrp",
+  "source": {
+    "name": "Operator prepaid plan pages (Jio and Airtel), read 7 December 2026",
+    "url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/"
+  },
+  "plans": [
+    {
+      "id": "jio-319",
+      "provider": "Jio",
+      "name": "Jio Rs 319 plan, 1.5 GB/day",
+      "mrp": 319,
+      "validity_days": 28,
+      "data": "1.5 GB/day",
+      "source": {
+        "name": "Jio prepaid plans list",
+        "url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/"
+      }
+    },
+    {
+      "id": "jio-349",
+      "provider": "Jio",
+      "name": "Jio Rs 349 plan, 2 GB/day with unlimited 5G",
+      "mrp": 349,
+      "validity_days": 28,
+      "data": "2 GB/day",
+      "source": {
+        "name": "Jio prepaid plans list",
+        "url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/"
+      }
+    },
+    {
+      "id": "airtel-299",
+      "provider": "Airtel",
+      "name": "Airtel Rs 299 plan, 1.5 GB/day",
+      "mrp": 299,
+      "validity_days": 28,
+      "data": "1.5 GB/day",
+      "source": {
+        "name": "Airtel prepaid best plans",
+        "url": "https://www.airtel.in/prepaid-recharge/best-plans"
+      }
+    },
+    {
+      "id": "airtel-349",
+      "provider": "Airtel",
+      "name": "Airtel Rs 349 plan, 2 GB/day with unlimited 5G",
+      "mrp": 349,
+      "validity_days": 28,
+      "data": "2 GB/day",
+      "source": {
+        "name": "Airtel prepaid best plans",
+        "url": "https://www.airtel.in/prepaid-recharge/best-plans"
+      }
+    }
+  ],
+  "notes": [
+    "MRP is the maximum a recharge of that plan can be sold for; a receipt above the plan's MRP is overcharged.",
+    "The card covers the operators' listed best-seller plans. Other plans join only when their MRP is verified on the operator's own page.",
+    "The effective date is when the MRPs were last verified on the operator pages."
+  ]
+}

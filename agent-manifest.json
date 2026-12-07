@@ -1,0 +1,85 @@
+{
+  "brand": "Hisab",
+  "networks": [
+    {
+      "name": "hisab",
+      "front_man": "hisab",
+      "hocon": "./hisab.network.json",
+      "description": "Check a pasted bill against published rate cards: Tamil Nadu electricity slabs, prepaid recharge MRPs, the restaurant service-charge rule. Code computes every rupee; each flag cites its rule and source.",
+      "tags": [
+        "agentified-website",
+        "consumer-rights",
+        "bills"
+      ],
+      "sample_queries": [
+        "What bills can Hisab check, and where do the rates come from?",
+        "Check my Tamil Nadu electricity bill: Units consumed 342, Energy charges Rs 1280.40.",
+        "My Jio recharge receipt says Rs 379 for the 349 plan. Is that right?",
+        "My restaurant bill added a 10% service charge. Check it and draft the complaint.",
+        "Ask the Rate Desk which card covers a domestic electricity bill in Tamil Nadu.",
+        "What can Hisab not check?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "https://hisab-rate-desk.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Rate Desk in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hisab",
+    "front_man": "hisab",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d8f63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hisab",
+        "front_man": "hisab",
+        "aliases": [
+          "hisab"
+        ],
+        "url": "hisab"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bill_types",
+      "start_check",
+      "submit_bill_text",
+      "get_flags",
+      "get_complaint_draft",
+      "fetch_rate_card"
+    ]
+  }
+}

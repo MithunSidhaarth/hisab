@@ -1,0 +1,45 @@
+{
+  "rate_card": "1.0",
+  "id": "restaurant-bill",
+  "title": "Restaurant bill rules: service charge and GST",
+  "category": "restaurant",
+  "region": "India",
+  "currency": "INR",
+  "effective_from": "2022-07-04",
+  "kind": "rules",
+  "source": {
+    "name": "CCPA guidelines on service charge in hotels and restaurants (4 July 2022), Department of Consumer Affairs",
+    "url": "https://consumeraffairs.nic.in/latestnews/guidelines-prevent-unfair-trade-practices-and-protection-consumer-interest-regard-levy"
+  },
+  "rules": [
+    {
+      "id": "service-charge-voluntary",
+      "summary": "No hotel or restaurant shall add service charge automatically or by default in the bill; paying it is voluntary and at the consumer's discretion, and it cannot be collected under any other name.",
+      "source": {
+        "name": "CCPA guidelines, 4 July 2022 (F.No. J-25/57/2022-CCPA), clause 7(i)-(iii)",
+        "url": "https://consumeraffairs.nic.in/latestnews/guidelines-prevent-unfair-trade-practices-and-protection-consumer-interest-regard-levy"
+      }
+    },
+    {
+      "id": "gst-restaurant-food-5pct",
+      "rate": 0.05,
+      "summary": "GST on restaurant service (dine-in, takeaway or delivery, outside specified hotel premises) is 5% without input tax credit, per entry 7(ii) of Notification No. 11/2017-Central Tax (Rate) as amended by 46/2017.",
+      "source": {
+        "name": "GST Trade Notice No. 044/2017, Principal Chief Commissioner of GST & Central Excise, Tamil Nadu & Puducherry (17 November 2017)",
+        "url": "https://gstchennai.gov.in/pdf/cco-gst-trade-notice-2017/GST%20TRADE%20NOTICE%20NO.044.2017%20Dt.17.11.2017.PDF"
+      }
+    },
+    {
+      "id": "no-gst-on-service-charge",
+      "summary": "Service charge shall not be collected by adding it to the food bill and levying GST on the total amount; GST applies to the food value, not to a service charge.",
+      "source": {
+        "name": "CCPA guidelines, 4 July 2022, clause 7(v)",
+        "url": "https://consumeraffairs.nic.in/latestnews/guidelines-prevent-unfair-trade-practices-and-protection-consumer-interest-regard-levy"
+      }
+    }
+  ],
+  "notes": [
+    "A restaurant inside a hotel with room tariff at or above Rs 7,500 per unit per day ('specified premises') charges 18% with ITC instead; the checker treats the 5% rule as the default and reports that case as outside scope.",
+    "Complaints: ask the restaurant to remove the charge first; then the National Consumer Helpline (1915) or e-daakhil.nic.in."
+  ]
+}

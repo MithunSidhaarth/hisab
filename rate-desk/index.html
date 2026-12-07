@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Desk — published, citable rate cards for the open agentic web</title>
+<meta name="description" content="A small open agentic website that publishes rate cards as public JSON - tariff slabs, plan MRPs, consumer rules - each with an effective date and a source. Built to be called by Hisab and any other agentic site.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark">📋</span>
+      <span class="brand-name">Rate Desk</span>
+      <span class="brand-sub">open agentic web</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#cards">Cards</a>
+      <a href="#use">Use with Hisab</a>
+      <a href="#publish">Publish your own</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">A companion agentic website</p>
+    <h1>The rates,<br><span class="accent">published like web pages.</span></h1>
+    <p class="lede">
+      This desk publishes rate cards as plain public JSON files: tariff slabs, prepaid plan MRPs,
+      consumer rules. Every card carries an effective date and the source it came from. Its agent
+      network answers which card covers a bill, and its action bridge lets any other agentic site
+      read the same facts, with no account and no key on this side.
+    </p>
+  </section>
+
+  <section id="cards">
+    <h2 class="section-title">Published cards</h2>
+    <div id="card-list" class="pack-list"></div>
+  </section>
+
+  <section id="use" class="prose">
+    <h2>Use with Hisab</h2>
+    <p>
+      <a id="hisab-link" href="https://mithunsidhaarth.in/hisab/">Hisab</a>, the bill checker, reads this
+      desk's cards. Ask its assistant to check a bill: it can ask this desk's network which card covers the
+      bill after a consent card, fetches the card over CORS, and checks your bill against it in your browser.
+      The desk never sees your bill; the checker never edits these cards.
+    </p>
+  </section>
+
+  <section id="publish" class="prose">
+    <h2>Publish your own desk</h2>
+    <ol>
+      <li>Write cards as <code>rates/&lt;id&gt;.json</code> files following the
+        <a id="schema-link" href="https://github.com/MithunSidhaarth/hisab/blob/main/rate-card.schema.json">rate card schema</a>;
+        validate each one with the repo's <code>validate_rate_card.mjs</code>.</li>
+      <li>Every number in a card must trace to the source URL on the card. A rate you cannot cite does not ship.</li>
+      <li>List the cards in your own <code>data.js</code> like this site does.</li>
+      <li>Host the folder on any static host with CORS enabled on the public files.</li>
+    </ol>
+    <p>Everything on this desk is public by design: rates are meant to travel.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Rate Desk</h2>
+    <p>The assistant answers which card covers a bill, what a card says, and how to publish your own desk.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Rate Desk · built by <a href="https://mithunsidhaarth.in">Mithun Sidhaarth</a> for the
+    <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a> · agent network at
+    <code>agent-manifest.json</code> · companion of <a href="https://mithunsidhaarth.in/hisab/">Hisab</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

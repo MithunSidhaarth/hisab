@@ -1,0 +1,44 @@
+{
+  "rate_card": "1.0",
+  "id": "tn-electricity-domestic",
+  "title": "Tamil Nadu domestic electricity tariff, consumer-payable (LT I-A)",
+  "category": "electricity",
+  "region": "Tamil Nadu, India",
+  "currency": "INR",
+  "effective_from": "2025-07-01",
+  "kind": "slab_table",
+  "source": {
+    "name": "TNERC Tariff Order No. 6 of 2025 (30 June 2025), hosted by TNPDCL",
+    "url": "https://www.tnpdcl.org/static/tnpdcl/assets/files/tariff/2025/TO062025/TO62025.pdf"
+  },
+  "tables": {
+    "le500": {
+      "label": "Bi-monthly consumption up to 500 units",
+      "fixed_bimonthly": 0,
+      "slabs": [
+        { "upto": 100, "rate": 0 },
+        { "upto": 200, "rate": 2.35 },
+        { "upto": 400, "rate": 4.7 },
+        { "upto": 500, "rate": 6.3 }
+      ]
+    },
+    "gt500": {
+      "label": "Bi-monthly consumption above 500 units",
+      "fixed_bimonthly": 0,
+      "slabs": [
+        { "upto": 100, "rate": 0 },
+        { "upto": 400, "rate": 4.7 },
+        { "upto": 500, "rate": 6.3 },
+        { "upto": 600, "rate": 8.4 },
+        { "upto": 800, "rate": 9.45 },
+        { "upto": 1000, "rate": 10.5 },
+        { "upto": null, "rate": 11.55 }
+      ]
+    }
+  },
+  "notes": [
+    "Rates are the consumer-payable energy charges after the domestic subsidy: the first 100 units bi-monthly are free.",
+    "Scope is energy charges only. Fixed charges, electricity tax, meter rent, arrears and other lines are outside this card and are reported as unchecked.",
+    "Domestic (LT I-A) only. Commercial, industrial and agricultural connections use different tariffs."
+  ]
+}

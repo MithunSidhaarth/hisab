@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisab — check the bill before you pay it</title>
+<meta name="description" content="Paste a bill. Hisab checks every rupee against published rate cards, shows the exact math for every flag, and drafts the complaint. Rate cards live on a second agentic website.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark">हि</span>
+      <span class="brand-name">Hisab</span>
+      <span class="brand-sub">the bill checker</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#checker">Checker</a>
+      <a href="#how">How it works</a>
+      <a href="#agents">For agents</a>
+      <a href="#assistant">Assistant</a>
+      <a href="https://github.com/MithunSidhaarth/hisab" class="nav-repo">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">An open agentic website · Cognizant Open Agentic Web Challenge</p>
+    <h1>Check the bill.<br><span class="accent">Before you pay it.</span></h1>
+    <p class="lede">
+      Hisab reads a pasted bill and checks it against the published rate card: Tamil Nadu electricity slabs,
+      prepaid recharge MRPs, the service-charge rule on a restaurant bill. Every flag shows the exact math and
+      cites the source. The rate cards live on a second agentic website, the Rate Desk, fetched over CORS after
+      you agree, the way the open agentic web is meant to work.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#checker">Check a bill</a>
+      <a class="btn ghost" href="#assistant">Ask the assistant first</a>
+    </div>
+    <ul class="hero-points">
+      <li><strong>Code checks, not the model.</strong> The math runs in <code>data.js</code> in your browser. The assistant relays results; it never invents a number.</li>
+      <li><strong>Nothing is uploaded.</strong> Bill text stays in this page. Only the public rate card is fetched.</li>
+      <li><strong>Every flag is cited.</strong> Each one names the rate card, the rule, and the source URL it came from.</li>
+    </ul>
+  </section>
+
+  <section id="checker">
+    <h2 class="section-title">The checker</h2>
+    <div id="bill-types" class="type-grid"></div>
+
+    <div class="card" id="check-panel">
+      <h2>Paste the bill</h2>
+      <div id="sample-row" class="sample-row"></div>
+      <label for="bill-text">Bill text (from the SMS, email or receipt)</label>
+      <textarea id="bill-text" rows="10" maxlength="20000" placeholder="Paste the bill lines here…" spellcheck="false"></textarea>
+      <button id="check-btn" class="btn primary" type="button">Check my bill</button>
+      <p class="note">The check runs entirely in this browser against the published rate card. Lines the card does not cover are listed as "could not check", never guessed.</p>
+    </div>
+
+    <div id="check-result" class="result"></div>
+  </section>
+
+  <section id="how" class="prose">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>The Rate Desk publishes the rates.</strong> <a href="https://hisab-rate-desk.vercel.app/">hisab-rate-desk.vercel.app</a> is a second,
+        independent agentic website on its own origin. It serves rate cards as public JSON files, each with an effective date and a
+        source link, validated against a published schema before it ships.</li>
+      <li><strong>Code parses and computes.</strong> Your pasted text is parsed with plain patterns in <code>data.js</code>: the units consumed,
+        the energy charges line, the plan amount, the service charge line. The tariff math is arithmetic over the rate card, nothing else.</li>
+      <li><strong>Flags carry their own proof.</strong> Each flag shows expected vs billed, the difference in rupees, and the rule and source
+        it rests on. What the card cannot settle is listed under "could not check".</li>
+      <li><strong>The complaint writes itself.</strong> With one click, the flags become a short complaint that names each rule and source,
+        ready to send to the provider or the consumer helpline.</li>
+      <li><strong>Agents are first-class visitors.</strong> Both sites publish an agent network (<code>agent-manifest.json</code>). Hisab's
+        assistant can run the whole check for you, and can ask the Rate Desk's network about its cards after you agree on the consent card.</li>
+    </ol>
+  </section>
+
+  <section id="agents" class="prose">
+    <h2>For agents</h2>
+    <p>
+      Hisab is an agent-native site. Its network is published at
+      <a href="agent-manifest.json"><code>agent-manifest.json</code></a> with six site actions
+      (<code>get_bill_types</code>, <code>start_check</code>, <code>submit_bill_text</code>, <code>get_flags</code>,
+      <code>get_complaint_draft</code>, <code>fetch_rate_card</code>). The Rate Desk shares three actions of its own
+      (<code>get_desk_state</code>, <code>get_rate_card</code>, <code>match_rate</code>) to every origin. Any assistant can check
+      a bill for its user the same way a person can, and any publisher can stand up its own rate desk with the same
+      <a href="https://github.com/MithunSidhaarth/hisab">schema and validator</a>.
+    </p>
+  </section>
+
+  <section class="prose">
+    <h2>What Hisab does not do</h2>
+    <ul>
+      <li>It does not guess. A line the rate card does not cover is reported as unchecked, not estimated.</li>
+      <li>It does not pay bills, file complaints for you, or contact providers. It drafts; you send.</li>
+      <li>It does not upload your bill. Bill text never leaves this page; only the public rate card is fetched.</li>
+      <li>It covers three bill types today, each tied to a published rate card. New types ship only with a cited card.</li>
+    </ul>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Hisab</h2>
+    <p>The assistant runs in your browser. It can pick the bill type, submit your pasted bill, walk you through each flag, draft the complaint, and ask the Rate Desk about its rate cards after you agree.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Bring your own key; Hisab pays for nothing and sees nothing.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Hisab (हिसाब, "the account") · built by <a href="https://mithunsidhaarth.in">Mithun Sidhaarth</a> for the
+    <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a> · agent network published at
+    <code>agent-manifest.json</code> · source on <a href="https://github.com/MithunSidhaarth/hisab">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
